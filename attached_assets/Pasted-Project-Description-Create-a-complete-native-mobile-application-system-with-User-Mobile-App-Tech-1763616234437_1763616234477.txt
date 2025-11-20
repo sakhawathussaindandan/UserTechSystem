@@ -1,0 +1,262 @@
+Project Description
+
+Create a complete native mobile application system with:
+
+User Mobile App
+
+Technician Mobile App
+
+Admin Panel (Web + Mobile)
+
+Backend API
+
+PostgreSQL Database
+
+Google Maps Integration
+
+Admin Dynamic Services Management
+
+All apps must follow the same UI style:
+Theme Colors: Orange (#FF6A00) & Black (#000000)
+
+--------------------------------------------------
+⭐ GOOGLE MAPS INTEGRATION (Required)
+User App
+
+User can select or auto-detect their home/location
+
+Location stored as longitude + latitude
+
+Map view with pin placement
+
+Technician can see user location on map
+
+User can track technician movement (if possible)
+
+Technician App
+
+Technician can view user’s location on Google Map
+
+Navigation button → open Google Maps for directions
+
+Live location sharing (technician → user)
+
+Backend
+
+Store location (lat/lng) in PostgreSQL
+
+API to send technician live location
+
+API to send user address
+
+Google Maps API integration
+
+--------------------------------------------------
+📱 1. USER MOBILE APP – MVP Features
+Core Features
+
+View service categories (from admin panel)
+
+Book a technician:
+
+Select category
+
+Select date & time
+
+Select location on map
+
+Real-time job status updates
+
+Payment: In-app or Cash
+
+Ratings & Reviews
+
+User Profile
+
+Booking History
+
+Notifications
+
+UI
+
+Orange + Black
+
+Clean grid layout for categories
+
+Booking flow with calendar/time picker
+
+Map integrated with pin and address
+
+--------------------------------------------------
+👨‍🔧 2. TECHNICIAN MOBILE APP – MVP Features
+Core Features
+
+Receive new booking requests
+
+Accept / Decline
+
+Update job status
+
+See user location on map
+
+Navigate via Google Maps
+
+Wallet + earnings summary
+
+Set availability ON/OFF
+
+Profile management
+
+Notifications
+
+UI
+
+Dark mode style with orange accents
+
+--------------------------------------------------
+🛠️ 3. ADMIN PANEL – Web + Mobile Responsive
+Services Management (Important)
+
+Admin must have full control:
+
+Add Service
+
+Edit Service
+
+Delete Service
+
+Whenever admin updates services:
+✔ User App updates automatically
+✔ Technician App updates automatically
+
+Other Admin Features
+
+Manage users
+
+Manage technicians (approve, block, verify documents)
+
+Track all service requests
+
+Real-time job monitoring
+
+Payments overview
+
+Reports (daily / weekly / monthly)
+
+Promo codes & discount management
+
+Dashboard charts & statistics
+
+UI
+
+Orange + Black theme
+
+Responsive layout
+
+--------------------------------------------------
+🧱 4. Backend Requirements (Node.js + Express)
+Features
+
+PostgreSQL database
+
+JWT authentication (user, technician, admin)
+
+CRUD APIs for categories, bookings, payments, promos
+
+Real-time updates with Socket.IO
+
+Map/location APIs
+
+Promo code validation
+
+Technician payout logic
+
+Push notifications using Firebase Cloud Messaging (FCM)
+
+5. PostgreSQL Database Tables
+Users Table
+Technicians Table
+Services Table
+
+(Admin controlled)
+
+Bookings Table
+
+(includes latitude + longitude)
+
+Payments
+Reviews
+PromoCodes
+TechnicianWallet / Earnings
+
+Use proper relations with foreign keys.
+
+--------------------------------------------------
+🔔 Notifications
+
+Use Firebase Cloud Messaging (FCM) for:
+
+New job to technician
+
+Job status updates
+
+Payment alerts
+
+--------------------------------------------------
+🎨 Tech Stack
+
+Mobile Apps: React Native (Expo) or Flutter
+
+Admin Panel: Next.js or React + Tailwind
+
+Backend: Node.js + Express
+
+Database: PostgreSQL
+
+Maps: Google Maps SDK
+
+Real-time: Socket.IO
+
+Notifications: Firebase
+
+--------------------------------------------------
+🚀 Deliverables Required from Replit
+Apps
+
+User Mobile App
+
+Technician Mobile App
+
+Web Admin Panel
+
+Backend server
+
+PostgreSQL schema & migrations
+
+System
+
+Google Maps integration
+
+Dynamic services management
+
+Real-time job status
+
+Technician navigation
+
+Push notifications
+
+Authentication system
+
+Documentation
+
+How to run everything
+
+How to set environment variables
+
+How to use Google Maps API keys
+
+How the database is structured
+
+Explanation for beginners
+
+APK build instructions
