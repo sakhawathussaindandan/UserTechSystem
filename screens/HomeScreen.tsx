@@ -1,52 +1,110 @@
-import React from "react";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Card } from "@/components/Card";
-import { ScreenFlatList } from "@/components/ScreenFlatList";
-import Spacer from "@/components/Spacer";
-import { Spacing } from "@/constants/theme";
+import React, { useState } from 'react';
+import { StyleSheet, View, TextInput } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { ScreenScrollView } from '@/components/ScreenScrollView';
+import { ThemedText } from '@/components/ThemedText';
+import { ServiceCard } from '@/components/ServiceCard';
+import { useTheme } from '@/hooks/useTheme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Spacing, BorderRadius } from '@/constants/theme';
+import { SERVICES } from '@/data/services';
+import type { HomeStackParamList } from '@/navigation/HomeStackNavigator';
 
-type HomeStackParamList = {
-  Home: undefined;
-  Detail: undefined;
-};
+const HEADER_HEIGHT = 64;
 
-type HomeScreenProps = {
-  navigation: NativeStackNavigationProp<HomeStackParamList, "Home">;
-};
+export default function HomeScreen() {
+  const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
+  const navigation = useNavigation<NativeStackNavigationProp<HomeStackParamList>>();
+  const [searchQuery, setSearchQuery] = useState('');
 
-interface CardData {
-  id: string;
-  elevation: number;
-}
-
-const CARD_DATA: CardData[] = [
-  { id: "1", elevation: 1 },
-  { id: "2", elevation: 2 },
-  { id: "3", elevation: 3 },
-  { id: "4", elevation: 1 },
-  { id: "5", elevation: 2 },
-  { id: "6", elevation: 3 },
-  { id: "7", elevation: 1 },
-  { id: "8", elevation: 2 },
-  { id: "9", elevation: 3 },
-];
-
-export default function HomeScreen({ navigation }: HomeScreenProps) {
-  const renderItem = ({ item }: { item: CardData }) => (
-    <>
-      <Card
-        elevation={item.elevation}
-        onPress={() => navigation.navigate("Detail")}
-      />
-      <Spacer height={Spacing.lg} />
-    </>
+  const filteredServices = SERVICES.filter(service =>
+    service.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
-    <ScreenFlatList
-      data={CARD_DATA}
-      renderItem={renderItem}
-      keyExtractor={(item) => item.id}
-    />
+    <ScreenScrollView contentContainerStyle={[styles.container, { paddingTop: HEADER_HEIGHT + Spacing.xl }]}>
+      <View style={styles.header}>
+        <View style={styles.locationContainer}>
+          <Feather name="map-pin" size={20} color={theme.primary} />
+          <ThemedText style={styles.locationText}>New York, NY</ThemedText>
+        </View>
+      </View>
+
+      <View style={[styles.searchContainer, { backgroundColor: theme.backgroundSecondary, borderColor: theme.border }]}>
+        <Feather name="search" size={20} color={theme.textSecondary} />
+        <TextInput
+          style={[styles.searchInput, { color: theme.text }]}
+          placeholder="Search services..."
+          placeholderTextColor={theme.textSecondary}
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+        />
+      </View>
+
+      <ThemedText style={styles.sectionTitle}>Our Services</ThemedText>
+
+      <View style={styles.grid}>
+        {filteredServices.map(service => (
+          <View key={service.id} style={styles.gridItem}>
+            <ServiceCard
+              service={service}
+              onPress={() => navigation.navigate('ServiceDetails', { serviceId: service.id })}
+            />
+          </View>
+        ))}
+      </View>
+    </ScreenScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: Spacing.lg,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.lg,
+  },
+  locationContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  locationText: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginLeft: Spacing.sm,
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: BorderRadius.xs,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    marginBottom: Spacing.xl,
+    borderWidth: 1,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 16,
+    marginLeft: Spacing.md,
+  },
+  sectionTitle: {
+    fontSize: 24,
+    fontWeight: '700',
+    marginBottom: Spacing.lg,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginHorizontal: -Spacing.sm,
+  },
+  gridItem: {
+    width: '50%',
+    paddingHorizontal: Spacing.sm,
+  },
+});

@@ -16,6 +16,7 @@ interface ButtonProps {
   children: ReactNode;
   style?: StyleProp<ViewStyle>;
   disabled?: boolean;
+  variant?: 'primary' | 'secondary' | 'outline';
 }
 
 const springConfig: WithSpringConfig = {
@@ -33,6 +34,7 @@ export function Button({
   children,
   style,
   disabled = false,
+  variant = 'primary',
 }: ButtonProps) {
   const { theme } = useTheme();
   const scale = useSharedValue(1);
@@ -53,6 +55,36 @@ export function Button({
     }
   };
 
+  const getButtonStyle = () => {
+    if (variant === 'secondary') {
+      return {
+        backgroundColor: theme.backgroundSecondary,
+        borderWidth: 1,
+        borderColor: theme.border,
+      };
+    }
+    if (variant === 'outline') {
+      return {
+        backgroundColor: 'transparent',
+        borderWidth: 2,
+        borderColor: theme.primary,
+      };
+    }
+    return {
+      backgroundColor: theme.primary,
+    };
+  };
+
+  const getTextColor = () => {
+    if (variant === 'secondary') {
+      return theme.text;
+    }
+    if (variant === 'outline') {
+      return theme.primary;
+    }
+    return theme.buttonText;
+  };
+
   return (
     <AnimatedPressable
       onPress={disabled ? undefined : onPress}
@@ -61,8 +93,8 @@ export function Button({
       disabled={disabled}
       style={[
         styles.button,
+        getButtonStyle(),
         {
-          backgroundColor: theme.link,
           opacity: disabled ? 0.5 : 1,
         },
         style,
@@ -71,7 +103,7 @@ export function Button({
     >
       <ThemedText
         type="body"
-        style={[styles.buttonText, { color: theme.buttonText }]}
+        style={[styles.buttonText, { color: getTextColor() }]}
       >
         {children}
       </ThemedText>
